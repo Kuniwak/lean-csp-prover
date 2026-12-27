@@ -16,8 +16,8 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v5
-      - uses: leanprover/lean-action@v1
+      - uses: actions/checkout@v5.1.0
+      - uses: leanprover/lean-action@v1.8.0
       # The example developments below are deliberately unreachable from the root
       # module, mirroring the upstream Isabelle ROOT, which builds only the CSP,
       # CSP_T, CSP_F, DFP and FNF_F sessions and leaves every example out. Build
