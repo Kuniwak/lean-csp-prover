@@ -34,5 +34,7 @@ jobs:
             LeanCspProver.Test.Test_rename
       # doc-gen4 over the whole dependency closure takes hours and deploys to GitHub
       # Pages; run it only for pushes to master so PR checks stay at `lake build`.
-      - uses: leanprover-community/docgen-action@v1
+      # Use main, because v1 lacks the fixes that keep Mathlib from being recompiled.
+      # actions.lock pins the commit; `gh actions-lock --relock` moves it forward.
+      - uses: leanprover-community/docgen-action@main
         if: github.event_name == 'push' && github.ref == 'refs/heads/master'
